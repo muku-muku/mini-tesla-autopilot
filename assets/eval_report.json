@@ -1,0 +1,38 @@
+{
+  "normal": {
+    "condition": "normal",
+    "mean_iou": 0.7568,
+    "pixel_accuracy": 0.9553,
+    "per_class_iou": {
+      "road": 0.8617,
+      "lane_markings": 0.4389,
+      "undrivable": 0.9451,
+      "movable": 0.5827,
+      "my_car": 0.9557
+    }
+  },
+  "night": {
+    "condition": "night",
+    "mean_iou": 0.523,
+    "pixel_accuracy": 0.7983,
+    "per_class_iou": {
+      "road": 0.4993,
+      "lane_markings": 0.3395,
+      "undrivable": 0.9247,
+      "movable": 0.4458,
+      "my_car": 0.4059
+    }
+  },
+  "rain": {
+    "condition": "rain",
+    "mean_iou": 0.6966,
+    "pixel_accuracy": 0.9319,
+    "per_class_iou": {
+      "road": 0.7757,
+      "lane_markings": 0.3762,
+      "undrivable": 0.9301,
+      "movable": 0.4889,
+      "my_car": 0.912
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Large local data & training outputs (checkpoints pushed selectively or via HF Hub)
+.cache/
+data/
+outputs/
+*.mp4
+*.mov
+*.avi
+!assets/sample_output*.mp4
+!assets/sample_dashcam_input.mp4
+
+# OS
+.DS_Store

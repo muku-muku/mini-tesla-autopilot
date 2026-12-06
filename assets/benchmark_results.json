@@ -1,0 +1,47 @@
+[
+  {
+    "variant": "PyTorch FP32 (CPU baseline)",
+    "device": "cpu",
+    "input_size": "384x288",
+    "mean_latency_ms": 90.39,
+    "p95_latency_ms": 100.67,
+    "fps": 11.06,
+    "speedup_vs_baseline": 1.0
+  },
+  {
+    "variant": "ONNX Runtime (CPU graph-opt)",
+    "device": "cpu",
+    "input_size": "384x288",
+    "mean_latency_ms": 55.85,
+    "p95_latency_ms": 76.92,
+    "fps": 17.91,
+    "speedup_vs_baseline": 1.62
+  },
+  {
+    "variant": "PyTorch FP32 (MPS)",
+    "device": "mps",
+    "input_size": "384x288",
+    "mean_latency_ms": 23.32,
+    "p95_latency_ms": 26.57,
+    "fps": 42.88,
+    "speedup_vs_baseline": 3.88
+  },
+  {
+    "variant": "Fast Resolution FP32 (MPS)",
+    "device": "mps",
+    "input_size": "320x224",
+    "mean_latency_ms": 22.85,
+    "p95_latency_ms": 35.12,
+    "fps": 43.77,
+    "speedup_vs_baseline": 3.96
+  },
+  {
+    "variant": "ONNX Runtime Fast-Res (CPU)",
+    "device": "cpu",
+    "input_size": "320x224",
+    "mean_latency_ms": 50.63,
+    "p95_latency_ms": 100.89,
+    "fps": 19.75,
+    "speedup_vs_baseline": 1.79
+  }
+]

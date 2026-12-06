@@ -1,0 +1,16 @@
+torch>=2.1.0
+torchvision>=0.16.0
+segmentation-models-pytorch>=0.3.3
+opencv-python-headless>=4.8.0
+numpy>=1.24.0,<2.0.0
+pillow>=10.0.0
+tqdm>=4.66.0
+matplotlib>=3.7.0
+requests>=2.31.0
+onnx>=1.14.0
+onnxruntime>=1.16.0
+gradio>=4.19.0,<5.0.0
+huggingface-hub>=0.25.0,<1.0.0
+pydantic>=2.7.0,<2.10.0
+nbformat>=5.9.0
+pytest>=7.4.0
