@@ -26,17 +26,7 @@ A real-time autonomous-driving perception pipeline trained on comma.ai's **`comm
 ## How It Works
 
 ```
-Dashcam Frame (RGB)
-   │
-   ├──► [Optional] Weather Stress Test (Night / Rain)
-   │
-   ├──► MobileNetV2 U-Net (segmentation_models.pytorch)
-   │         └─► 5-Class Pixel Mask: Road, Lane Markings, Undrivable, Movable, Ego Vehicle
-   │
-   ├──► Multi-Horizon Steering Estimator (Near / Mid / Far lookahead + EMA smoothing)
-   │         └─► Steering Angle (deg) + Trajectory Overlay + HUD
-   │
-   └──► Runtime Optimization: PyTorch FP32 (CPU) -> ONNX Runtime -> Apple Silicon MPS
+Dashcam Frame -> MobileNetV2 U-Net -> 5-Class Mask + Steering Angle -> ONNX / MPS
 ```
 
 1. **RGB Mask Parsing (`src/autopilot/classes.py`)**: Maps `comma10k`'s PNG hex colors (`#402020` road, `#ff0000` lane markings, `#808060` undrivable, `#00ff66` cars/movable, `#cc00ff` ego vehicle) to integer class IDs in vectorized O(H×W) NumPy.
@@ -47,7 +37,7 @@ Dashcam Frame (RGB)
 
 ---
 
-## Verified Results (Apple MacBook Air M-series, 300-Image `comma10k` Split)
+## Evaluation & Benchmarks (Apple MacBook Air M-series, 300-Image `comma10k` Split)
 
 ### 1. Per-Class IoU & Adverse Weather Stress Test (Native `1164×874` Evaluation)
 
@@ -109,7 +99,3 @@ PYTHONPATH=src python scripts/benchmark_fps.py --checkpoint models/autopilot_mob
 # Run unit tests
 pytest -v
 ```
-- **Mini Tesla Autopilot — Road-Scene Semantic Segmentation & Real-Time Steering HUD** (`PyTorch`, `segmentation_models.pytorch`, `ONNX Runtime`, `OpenCV`, `Gradio`)
-  - Trained a 5-class `MobileNetV2` U-Net semantic segmentation model on `comma.ai`'s `comma10k` dashcam dataset using combined Cross-Entropy + Dice loss, achieving **75.68% mean IoU** (**86.17%** road IoU, **95.53%** pixel accuracy) on held-out validation frames.
-  - Built a multi-horizon road-centroid steering angle estimator with EMA temporal smoothing and synthetic **Night/Rain** stress-testing, quantifying domain shift (**69.66%** rain / **52.30%** night mIoU).
-  - Optimized inference throughput from **11.1 FPS** (PyTorch CPU) to **17.9 FPS** via ONNX Runtime graph optimization (**1.62×**) and **43.8 FPS** via Apple Silicon MPS + resolution scaling (**3.96×**), deployed with an interactive Gradio video-upload web app.
