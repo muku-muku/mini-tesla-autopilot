@@ -109,11 +109,6 @@ PYTHONPATH=src python scripts/benchmark_fps.py --checkpoint models/autopilot_mob
 # Run unit tests
 pytest -v
 ```
-
----
-
-## Resume Bullet Points (Ready to Copy)
-
 - **Mini Tesla Autopilot — Road-Scene Semantic Segmentation & Real-Time Steering HUD** (`PyTorch`, `segmentation_models.pytorch`, `ONNX Runtime`, `OpenCV`, `Gradio`)
   - Trained a 5-class `MobileNetV2` U-Net semantic segmentation model on `comma.ai`'s `comma10k` dashcam dataset using combined Cross-Entropy + Dice loss, achieving **75.68% mean IoU** (**86.17%** road IoU, **95.53%** pixel accuracy) on held-out validation frames.
   - Built a multi-horizon road-centroid steering angle estimator with EMA temporal smoothing and synthetic **Night/Rain** stress-testing, quantifying domain shift (**69.66%** rain / **52.30%** night mIoU).
